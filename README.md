@@ -51,6 +51,7 @@ prices the cover and settles the claim.
 | `contracts/src/demo/DemoToken.sol` | a test dollar |
 | `app/api/prove.js` | the proof service: holds the Primus secret, pins production endpoints |
 | `app/scripts/localsign.mjs` | local only: signs the real USGS answer with a public test key |
+| `app/deploy.html` | dev server only: deploys to BNB testnet from a browser wallet and fills the pool; add `?rehearse` to try it on the local chain |
 | `app/` | the web app |
 
 ## Run it locally
