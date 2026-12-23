@@ -1,0 +1,4 @@
+node_modules/
+dist/
+src/bytecode.json
+public/deployment.json

@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+!.env.example
+dist/
+cache/
+artifacts/
+coverage/
+.DS_Store
+spike/out/
+**/out/
+broadcast/
+.claude/
