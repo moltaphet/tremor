@@ -9,9 +9,9 @@ import { bscTestnet, foundry } from "viem/chains";
 import abis from "./abi.json";
 import "./styles.css";
 
-// Flip to true only once a real Primus proof of the USGS count passes contracts/test. The proof
-// format is baked into the contract, so deploying before that could waste the deployment.
-const PROOF_CHECKED = false;
+// The proof format is baked into the contract, so this stays true only while a real Primus proof of
+// the USGS count passes contracts/test/RealProof.t.sol.
+const PROOF_CHECKED = true;
 
 const REHEARSE = new URLSearchParams(location.search).has("rehearse");
 const CHAIN = REHEARSE ? foundry : bscTestnet;
