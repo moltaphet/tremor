@@ -15,7 +15,7 @@ const PROOF_CHECKED = true;
 
 const REHEARSE = new URLSearchParams(location.search).has("rehearse");
 const CHAIN = REHEARSE ? foundry : bscTestnet;
-const RPC = REHEARSE ? "http://127.0.0.1:8548" : "https://bsc-testnet.nodereal.io/v1/e9a36765eb8a40b9bd12e680a1fd2bc5";
+const RPC = REHEARSE ? "http://127.0.0.1:8548" : "https://97.rpc.thirdweb.com";
 const PRIMUS: Address = "0x5Ed3176045F68617B0958a61ac1868875C98C14d";
 const SEED = parseUnits("20000", 18);
 

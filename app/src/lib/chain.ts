@@ -9,6 +9,7 @@ import {
   createPublicClient,
   createWalletClient,
   custom,
+  fallback,
   formatUnits,
   http,
   parseUnits,
@@ -25,9 +26,17 @@ export type Deployment = { chainId: number; token: Address; tremor: Address; blo
 
 export const LIVE = import.meta.env.VITE_NETWORK === "bsc-testnet";
 const CHAIN = LIVE ? bscTestnet : foundry;
-const RPC = import.meta.env.VITE_RPC ?? (LIVE ? "https://bsc-testnet.nodereal.io/v1/e9a36765eb8a40b9bd12e680a1fd2bc5" : "http://127.0.0.1:8548");
+// Free public RPCs run out of quota or time out, so a failed call moves on to the next one.
+const RPCS: string[] = import.meta.env.VITE_RPC
+  ? [import.meta.env.VITE_RPC]
+  : LIVE
+    ? ["https://97.rpc.thirdweb.com", "https://bsc-testnet-rpc.publicnode.com", "https://bsc-testnet.drpc.org", "https://bsc-testnet-dataseed.bnbchain.org"]
+    : ["http://127.0.0.1:8548"];
+const RPC = RPCS[0];
+// The RPCs disagree (0.05 or 0.1 gwei); every transaction so far went through at 0.1.
+const MIN_GAS_PRICE = 100_000_000n;
 export const EXPLORER = "https://testnet.bscscan.com";
-export const pub = createPublicClient({ chain: CHAIN, transport: http(RPC), batch: LIVE ? { multicall: { wait: 16 } } : undefined });
+export const pub = createPublicClient({ chain: CHAIN, transport: fallback(RPCS.map((u) => http(u, { timeout: 6_000, retryCount: 0 })), { retryCount: 2 }), batch: LIVE ? { multicall: { wait: 16 } } : undefined });
 
 // anvil accounts 1 and 2; worthless anywhere else
 const KEYS = {
@@ -109,7 +118,7 @@ export async function send(
       ? {}
       : {
           gas: ((await pub.estimateContractGas(request as never)) * 13n) / 10n,
-          gasPrice: await pub.getGasPrice(),
+          gasPrice: await pub.getGasPrice().then((g) => (g > MIN_GAS_PRICE ? g : MIN_GAS_PRICE)),
           nonce: await pub.getTransactionCount({ address: actor.address, blockTag: "pending" }),
           type: "legacy" as const,
         };
