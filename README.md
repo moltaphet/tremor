@@ -4,8 +4,13 @@ Earthquake cover for any circle on Earth, priced by ten years of history and pai
 There is no claims office: a smart contract reads what the US Geological Survey (USGS) recorded,
 through a Primus zkTLS attestation, and pays.
 
-**Status:** runs end to end on a local chain with real USGS data and a stand-in signer. Not on a
-public testnet yet, and a real Primus proof of the USGS endpoint has not been captured yet.
+**Status:** runs end to end on a local chain with real USGS data and a stand-in signer. A real Primus
+proof of the USGS endpoint buys cover in the contract tests. Deployed on BNB Smart Chain testnet; no
+cover has been bought there yet.
+
+- App: https://tremor-delta.vercel.app
+- Tremor: [`0x826cc86711350b275deca47281b7275c9b6f3226`](https://testnet.bscscan.com/address/0x826cc86711350b275deca47281b7275c9b6f3226)
+- tUSD (test dollar): [`0xddf2c216a9f0932c62f04e30c6c66b1f80f2575d`](https://testnet.bscscan.com/address/0xddf2c216a9f0932c62f04e30c6c66b1f80f2575d)
 
 1. **Draw a circle.** Pick a point, a radius (50 to 1,000 km), a magnitude (4.5 or more), 1 to 90
    days and a payout.
