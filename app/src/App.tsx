@@ -50,8 +50,10 @@ export function App() {
   }, [dep, actor]);
   useEffect(() => {
     refresh();
-    const t = setInterval(refresh, LIVE ? 10_000 : 3000);
-    return () => clearInterval(t);
+    const look = () => { if (!document.hidden) refresh(); };
+    const t = setInterval(look, LIVE ? 10_000 : 3000);
+    document.addEventListener("visibilitychange", look);
+    return () => { clearInterval(t); document.removeEventListener("visibilitychange", look); };
   }, [refresh]);
 
   const today = Math.floor((snap?.now ?? Date.now() / 1000) / 86400);
