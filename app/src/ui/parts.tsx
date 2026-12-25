@@ -2,6 +2,14 @@ import { useState } from "react";
 
 export type Status = { kind: "busy" | "ok" | "err"; text: string } | null;
 
+/** Browser wallets reject with plain { code, message } objects, not Errors. */
+function plain(e: unknown): string {
+  const { code, message } = (e ?? {}) as { code?: number; message?: string };
+  if (code === 4001) return "You cancelled it in your wallet.";
+  if (code === -32002 || /already processing/i.test(message ?? "")) return "Your wallet already has a request open. Open the wallet, answer it, then try again.";
+  return message || String(e);
+}
+
 /** Runs `fn`, showing progress and a plain-language result. */
 export function useTask() {
   const [status, setStatus] = useState<Status>(null);
@@ -13,7 +21,7 @@ export function useTask() {
       const done = await fn(say);
       setStatus(done ? { kind: "ok", text: done } : null);
     } catch (e) {
-      setStatus({ kind: "err", text: e instanceof Error ? e.message : String(e) });
+      setStatus({ kind: "err", text: plain(e) });
     }
   }
   return { status, busy, run, clear: () => setStatus(null) };
