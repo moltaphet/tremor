@@ -5,8 +5,9 @@ There is no claims office: a smart contract reads what the US Geological Survey 
 through a Primus zkTLS attestation, and pays.
 
 **Status:** runs end to end on a local chain with real USGS data and a stand-in signer. A real Primus
-proof of the USGS endpoint buys cover in the contract tests. Deployed on BNB Smart Chain testnet; no
-cover has been bought there yet.
+proof of the USGS endpoint buys cover in the contract tests. Deployed on BNB Smart Chain testnet,
+where a first cover was [bought with a real Primus proof](https://testnet.bscscan.com/tx/0xbf5bade9c274dd53679e6fb8072f7a0d132a11d783b0c325bf9c8a46f1e53918)
+through the live app. No claim has been paid there yet.
 
 - App: https://tremor-delta.vercel.app
 - Tremor: [`0x826cc86711350b275deca47281b7275c9b6f3226`](https://testnet.bscscan.com/address/0x826cc86711350b275deca47281b7275c9b6f3226)

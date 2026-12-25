@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Address } from "viem";
 import { abi, chainNow, connect, EXPLORER, LIVE, loadDeployment, localAddress, PERSONAS, pub, send, short, skipDay, toUnits, usd, type Actor, type Deployment } from "./lib/chain";
 import { CITIES, count, HISTORY_DAYS, mag, nice, placeName, premiumFor, prove, week, type Quake, type Zone } from "./lib/quakes";
@@ -34,6 +34,7 @@ export function App() {
   const [history, setHistory] = useState<number | null>(null);
   const [histErr, setHistErr] = useState("");
   const buyTask = useTask();
+  const proof = useRef<{ key: string; a: Awaited<ReturnType<typeof prove>>; at: number } | null>(null);
   const topTask = useTask();
 
   useEffect(() => { loadDeployment().then(setDep); }, []);
@@ -84,7 +85,11 @@ export function App() {
   const buy = () =>
     buyTask.run(LIVE ? "Primus is reading ten years of USGS history. About 15 seconds…" : "Making a local test proof…", async (say) => {
       const cost = price!;
-      const a = await prove(zone, today - HISTORY_DAYS, today, actor!.address);
+      // A proof is good for an hour, so a cancelled or failed transaction can reuse it.
+      const key = JSON.stringify([zone, today, actor!.address]);
+      const old = proof.current;
+      const a = old?.key === key && Date.now() - old.at < 45 * 60_000 ? old.a : await prove(zone, today - HISTORY_DAYS, today, actor!.address);
+      if (a !== old?.a) proof.current = { key, a, at: Date.now() };
       if (snap!.allowance < cost) await send(actor!, dep!.token, "DemoToken", "approve", [dep!.tremor, cost], (t) => say(`Step 1 of 2, allow ${usd(cost)} tUSD. ${t}`));
       await send(actor!, dep!.tremor, "Tremor", "buy", [zone, days, want, cost, today, a], (t) => say(`Step 2 of 2, buy the cover. ${t}`));
       await refresh();
