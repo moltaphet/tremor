@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Tremor: Primus Builder Submission</title>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<style>
+@page { size: A4; margin: 0; }
+:root { --ground:#c5dbd0; --sheet:#e4efe8; --deep:#0f3532; --mid:#3a5c55; --line:#9dbdb0; --zone:#ffc93d; --quake:#f0355f; --ink:#b3133b; --display:"Anybody","Arial Black",sans-serif; --body:"Hanken Grotesk",system-ui,sans-serif; }
+* { box-sizing:border-box; margin:0; }
+html { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+body { font:14.5px/1.5 var(--body); color:var(--deep); }
+.page { position:relative; width:794px; height:1123px; padding:64px 64px 0; background:var(--ground); overflow:hidden; break-after:page; }
+.page:last-child { break-after:auto; }
+h1,h2 { font-family:var(--display); font-weight:850; font-stretch:84%; letter-spacing:-.02em; line-height:.95; }
+h1 { font-size:82px; } h2 { font-size:46px; margin-bottom:18px; text-wrap:balance; }
+h3 { font:750 17px/1.3 var(--body); margin-bottom:5px; }
+.lede { font-size:18px; line-height:1.45; max-width:600px; }
+a { color:inherit; text-underline-offset:2px; }
+.mark { display:flex; align-items:center; gap:10px; font:850 25px/1 var(--display); font-stretch:112%; }
+.mark i { width:24px; height:24px; border-radius:50%; background:radial-gradient(circle,var(--quake) 0 24%,var(--deep) 26% 48%,var(--zone) 50% 64%,var(--deep) 66%); }
+footer { position:absolute; left:64px; right:64px; bottom:30px; display:flex; justify-content:space-between; font-size:12px; color:var(--mid); }
+.mono { font:12px/1.55 ui-monospace,Menlo,monospace; overflow-wrap:anywhere; }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:26px 36px; }
+.sheet { background:var(--sheet); padding:20px 24px; }
+.dark { background:var(--deep); color:var(--sheet); padding:22px 26px; }
+.dark em { font-style:normal; color:var(--zone); }
+.num { font-variant-numeric:tabular-nums; }
+.muted { color:var(--mid); }
+table { width:100%; border-collapse:collapse; } td,th { text-align:left; vertical-align:top; padding:9px 14px 9px 0; border-bottom:1px solid var(--line); } th { font-weight:700; }
+.ticket { display:grid; grid-template-columns:1fr 210px; background:var(--sheet); }
+.ticket>div { padding:18px 24px; } .ticket .stub { border-left:2px dashed var(--line); }
+.big { font:850 40px/1.05 var(--display); font-stretch:84%; }
+/* cover */
+.cover h1 { margin-top:52px; } .cover .lede { margin-top:18px; max-width:520px; }
+.cover .globe { position:absolute; width:900px; left:150px; top:424px; }
+.cover .fact { position:absolute; left:0; bottom:0; width:470px; padding:26px 32px 30px 64px; background:var(--zone); }
+/* steps */
+.step { display:grid; grid-template-columns:52px 1fr; padding:15px 0; border-top:2px solid var(--deep); }
+.step>b { font:850 34px/1 var(--display); font-stretch:84%; }
+/* chart */
+.bar { display:grid; grid-template-columns:112px 46px 1fr 62px; align-items:center; gap:12px; height:30px; }
+.bar .num { text-align:right; } .bar i { display:block; height:16px; background:linear-gradient(var(--line),var(--line)) right/2px 100% no-repeat var(--sheet); } .bar b { display:block; height:16px; background:var(--deep); } .bar b.hot { background:var(--quake); }
+.bar.head { height:auto; font-weight:700; font-size:13px; align-items:end; padding-bottom:6px; } .bar.head i { background:none; height:auto; font-style:normal; text-align:right; }
+.formula { font:700 22px/1.4 var(--body); }
+img { display:block; width:100%; }
+ul { padding-left:18px; } li { margin-bottom:7px; }
+</style></head><body>
+
+<section class="page cover">
+  <img class="globe" src="globe.svg" alt="">
+  <div class="mark"><i></i>Tremor</div>
+  <h1>If it shakes,<br>you get paid.</h1>
+  <p class="lede">Earthquake cover for any circle on Earth. A Primus proof of public USGS data sets the price, and another one pays the claim. There is no claims office.</p>
+  <div class="fact">
+    <h3>Live on BNB Smart Chain testnet</h3>
+    <p>First cover bought on 25 December 2026 with a real Primus proof: <a href="https://testnet.bscscan.com/tx/0xbf5bade9c274dd53679e6fb8072f7a0d132a11d783b0c325bf9c8a46f1e53918">1,000 tUSD if Tokyo shakes</a>.</p>
+    <p style="margin-top:10px"><a href="https://tremor-delta.vercel.app"><b>tremor-delta.vercel.app</b></a></p>
+  </div>
+</section>
+
+<section class="page">
+  <h2>Money that moves when the ground does</h2>
+  <p class="lede">After an earthquake, insurance starts with an inspection. Tremor starts with a number that is already public, and lets a contract act on it.</p>
+  <div class="two" style="margin-top:34px">
+    <div><h3>What slows a claim today</h3>
+      <ul><li><b>Someone has to come and look.</b> After a big quake, everyone files at once.</li><li><b>The insurer decides.</b> The one who pays is also the one who judges.</li><li><b>The price is a black box.</b> You cannot check why your street costs what it costs.</li></ul></div>
+    <div><h3>What Tremor does instead</h3>
+      <ul><li><b>The trigger is a measurement.</b> A strong enough quake inside your circle, during your dates.</li><li><b>The witness is neutral.</b> The U.S. Geological Survey records it. Primus proves what USGS said.</li><li><b>The price is a formula.</b> Ten years of proven history go in, one premium comes out.</li></ul></div>
+  </div>
+  <div class="dark" style="margin-top:34px">
+    <h3>Why this needs zkTLS</h3>
+    <p>A contract cannot open a website. The usual answer is an oracle: a group that agrees to post data for the few places it chose to support. Tremor covers <em>any</em> circle, so no feed could list them all in advance. With Primus, whoever needs an answer fetches the one they need, straight from USGS, and the contract checks the signature.</p>
+  </div>
+  <div class="two" style="margin-top:34px">
+    <div><h3>No account to link</h3><p>The data is public. A buyer needs a wallet and nothing else: no login, no personal data, no browser extension from us.</p></div>
+    <div><h3>Anyone can file the claim</h3><p>The proof says whether the ground moved, not who is asking. A neighbour, a bot or the holder can submit it. The money only goes to the holder.</p></div>
+  </div>
+  <div style="margin-top:36px"><h3>What this is not</h3><p>It pays because the ground moved, not because something broke. That is called parametric cover. It is fast and cannot be argued with, but it can pay when you have no damage, and pay nothing when you do.</p></div>
+  <footer><span>Tremor, Primus Builder submission</span><span>2</span></footer>
+</section>
+
+<section class="page">
+  <h2>From a circle to a payout</h2>
+  <div class="step"><b>1</b><div><h3>Draw a circle</h3><p>Pick a point on the globe, a radius from 50 to 1,000 km, a magnitude of 4.5 or more, 1 to 90 days, and a payout.</p></div></div>
+  <div class="step"><b>2</b><div><h3>Prove the history, get the price</h3><p>Primus attests how many such quakes USGS lists in that circle over the last 3,650 days. The contract turns the count into a premium. The proof must be made for the buyer and be under an hour old.</p></div></div>
+  <div class="step"><b>3</b><div><h3>Wait for midnight</h3><p>Cover starts at the next midnight UTC. Buying after you feel the first shake does nothing for today.</p></div></div>
+  <div class="step"><b>4</b><div><h3>It shakes: prove it, get paid</h3><p>Anyone submits a proof that the same question, asked about the cover dates, now answers one or more. The pool pays the holder in that transaction.</p></div></div>
+  <div class="step" style="border-bottom:2px solid var(--deep)"><b>5</b><div><h3>It stays quiet: the pool keeps the premium</h3><p>Claims stay open for seven days after the cover ends, so USGS can finish its review. After that, anyone can close the cover and free the money.</p></div></div>
+  <h3 style="margin-top:32px;font-size:20px">The other side is a pool</h3>
+  <p>Anyone can add test dollars and own a share. The pool earns every premium and pays every claim.</p>
+  <table style="margin-top:10px">
+    <tr><th style="width:250px">Rule</th><th>What it prevents</th></tr>
+    <tr><td>One cover: at most 20% of the pool</td><td>A single quake emptying it</td></tr>
+    <tr><td>All open cover: at most 80%</td><td>Promises the pool could not keep. Every open cover can always be paid in full.</td></tr>
+    <tr><td>Leaving is priced as if every open cover gets paid</td><td>A backer walking out after a quake, before the claim, and leaving the loss to the others</td></tr>
+  </table>
+  <footer><span>Tremor, Primus Builder submission</span><span>3</span></footer>
+</section>
+
+<section class="page">
+  <h2>One URL does the geography</h2>
+  <p class="lede">Checking whether a quake is inside a circle needs trigonometry, and an earthquake list to run it on. Tremor asks USGS to do both, and only proves the answer.</p>
+  <div class="dark mono" style="margin-top:22px;font-size:12.5px">GET https://earthquake.usgs.gov/fdsnws/event/1/count<br>?format=geojson&amp;eventtype=earthquake&amp;reviewstatus=reviewed<br>&amp;starttime=<em>2016-12-27</em>&amp;endtime=<em>2026-12-25</em><br>&amp;latitude=<em>35.68</em>&amp;longitude=<em>139.65</em>&amp;maxradiuskm=<em>300</em>&amp;minmagnitude=<em>5.0</em><br><br>{"count":<em>176</em>,"maxAllowed":20000}</div>
+  <p style="margin-top:16px">The contract <b>writes this URL itself</b> from the cover it is pricing or paying, and compares it with the one Primus signed. Another circle, another date or a softer magnitude is a different URL, and is refused. The same request serves both proofs. Only the dates change.</p>
+  <h3 style="margin-top:26px;font-size:20px">What the contract checks on every proof</h3>
+  <table>
+    <tr><th style="width:250px">Check</th><th>Why</th></tr>
+    <tr><td>Signed by Primus's production attestor</td><td>Nobody else can vouch for the response. Altered signature forms are refused.</td></tr>
+    <tr><td>Exact URL, plain GET, no body or headers</td><td>The proof answers this question and no other.</td></tr>
+    <tr><td>Exactly one revealed field, <span class="mono">$.count</span></td><td>Without this, another number in the same response could pose as the count.</td></tr>
+    <tr><td>Data is exactly <span class="mono">{"count":"176"}</span></td><td>Digits only. Anything else is refused.</td></tr>
+    <tr><td>Price proof: made for the buyer, under an hour old, history ending today or yesterday</td><td>No stale or borrowed price.</td></tr>
+  </table>
+  <h3 style="margin-top:26px">Only reviewed earthquakes count</h3>
+  <p>USGS publishes automatic detections within minutes, and seismologists check them later. Tremor asks for reviewed events only, so a false alarm cannot trigger a payout. The trade is time: a claim may have to wait for the review.</p>
+  <footer><span>Tremor, Primus Builder submission</span><span>4</span></footer>
+</section>
+
+<section class="page">
+  <h2>A price anyone can check</h2>
+  <div class="sheet"><p class="formula">premium = payout × (quakes × days × 1.3 ÷ 3,650 + 1%)</p>
+  <p style="margin-top:6px" class="muted">Quakes in ten years give the average for your dates. The 30% margin and the 1% floor pay the pool for its risk. If the result is above half the payout, the contract refuses: the place is too shaky to insure for that long.</p></div>
+  <h3 style="margin-top:32px;font-size:20px">Seven days of cover for 1,000 tUSD</h3>
+  <p class="muted" style="margin-bottom:14px">Magnitude 5.0 or more within 300 km. Counts from USGS, 27 December 2016 to 25 December 2026.</p>
+  <div class="bar head"><span>City</span><span class="num">Quakes</span><i>Refused above 500</i><span class="num">tUSD</span></div>
+  <div class="bar"><span>London</span><span class="num">0</span><i><b style="width:2.0%"></b></i><span class="num">10.00</span></div><div class="bar"><span>San Francisco</span><span class="num">6</span><i><b style="width:5.0%"></b></i><span class="num">24.96</span></div><div class="bar"><span>Mexico City</span><span class="num">17</span><i><b style="width:10.5%"></b></i><span class="num">52.38</span></div><div class="bar"><span>Port Moresby</span><span class="num">22</span><i><b style="width:13.0%"></b></i><span class="num">64.85</span></div><div class="bar"><span>Istanbul</span><span class="num">23</span><i><b style="width:13.5%"></b></i><span class="num">67.34</span></div><div class="bar"><span>Athens</span><span class="num">74</span><i><b style="width:38.9%"></b></i><span class="num">194.49</span></div><div class="bar"><span>Manila</span><span class="num">90</span><i><b style="width:46.9%"></b></i><span class="num">234.38</span></div><div class="bar"><span>Santiago</span><span class="num">91</span><i><b style="width:47.4%"></b></i><span class="num">236.88</span></div><div class="bar"><span>Tokyo</span><span class="num">176</span><i><b style="width:89.8%" class=hot></b></i><span class="num">448.79</span></div>
+  <div class="two" style="margin-top:36px">
+    <div><h3>Nobody sets the price</h3><p>There is no quote server and no admin key. The contract has no owner. The app shows the same number the contract computes, and the contract refuses to charge more than the buyer agreed to.</p></div>
+    <div><h3>The known weakness</h3><p>Earthquakes cluster. Right after a big one, aftershocks are far more likely than ten years of history suggests. Cover bought then is too cheap, and the pool carries that. A real product would add a surcharge or a pause after large quakes.</p></div>
+  </div>
+  <div style="margin-top:30px"><h3>Why not below magnitude 4.5</h3><p>Smaller quakes are not listed completely everywhere in the world, so a count would mean less in some places than in others.</p></div>
+  <footer><span>Tremor, Primus Builder submission</span><span>5</span></footer>
+</section>
+
+<section class="page">
+  <h2>The first cover, bought with a real proof</h2>
+  <p class="lede">On 25 December 2026, through the live site and a browser wallet, on BNB Smart Chain testnet.</p>
+  <div class="ticket" style="margin-top:24px">
+    <div><h3 style="font-size:20px">Tokyo</h3><p>Magnitude 5.0 or more within 300 km<br>26 December 2026 to 1 January 2027, UTC</p></div>
+    <div class="stub"><div class="big">1,000</div><p>tUSD if it shakes<br><span class="muted">cost 448.79</span></p></div>
+  </div>
+  <table style="margin-top:22px">
+    <tr><th style="width:150px">Proof made</th><td>07:21:38 UTC, by Primus, on request from the site</td></tr>
+    <tr><th>Cover bought</th><td>07:21:54 UTC, 16 seconds later, for 228,235 gas</td></tr>
+    <tr><th>Revealed</th><td class="mono">{"count":"176"}</td></tr>
+    <tr><th>Signed by</th><td class="mono">0x5Ed3176045F68617B0958a61ac1868875C98C14d</td></tr>
+    <tr><th>Transaction</th><td class="mono"><a href="https://testnet.bscscan.com/tx/0xbf5bade9c274dd53679e6fb8072f7a0d132a11d783b0c325bf9c8a46f1e53918">0xbf5bade9c274dd53679e6fb8072f7a0d132a11d783b0c325bf9c8a46f1e53918</a></td></tr>
+  </table>
+  <img src="cover.png" alt="The open cover and the pool on the live site" style="margin-top:24px">
+  <p class="muted" style="margin-top:8px">The live site after the purchase, as any visitor sees it.</p>
+  <h3 style="margin-top:22px">Not shown yet: a payout on testnet</h3>
+  <p>The cover starts on 26 December, and it pays only if Tokyo really shakes. Until then, claims have run in the contract tests and on a local chain, where real USGS data for Port Moresby paid out with a stand-in signer instead of Primus.</p>
+  <footer><span>Tremor, Primus Builder submission</span><span>6</span></footer>
+</section>
+
+<section class="page">
+  <h2>Try it</h2>
+  <img style="width:752px;max-width:none;height:434px;object-fit:cover;object-position:top;margin:-20px 0 0 -22px" src="site.png" alt="The Tremor app: a form on the left, a globe with this week's earthquakes on the right">
+  <p style="margin-top:14px">Open <a href="https://tremor-delta.vercel.app"><b>tremor-delta.vercel.app</b></a> with a wallet on BNB Smart Chain testnet and a little free tBNB. Test dollars are free on the page. The red dots are this week's real earthquakes.</p>
+  <table style="margin-top:16px">
+    <tr><th style="width:150px">Tremor contract</th><td class="mono"><a href="https://testnet.bscscan.com/address/0x826cc86711350b275deca47281b7275c9b6f3226">0x826cc86711350b275deca47281b7275c9b6f3226</a></td></tr>
+    <tr><th>Test dollar</th><td class="mono"><a href="https://testnet.bscscan.com/address/0xddf2c216a9f0932c62f04e30c6c66b1f80f2575d">0xddf2c216a9f0932c62f04e30c6c66b1f80f2575d</a></td></tr>
+    <tr><th>Code</th><td><a href="https://github.com/moltaphet/tremor">github.com/moltaphet/tremor</a>, MIT licence</td></tr>
+    <tr><th>Built with</th><td>Solidity and Foundry, Primus zkTLS core SDK in proxy mode, React, viem</td></tr>
+    <tr><th>Tests</th><td>21 pass. Two use an unedited proof from Primus's production attestor: it buys cover, and is refused once its count is changed. One runs random covers, claims and exits, and checks the pool can always pay.</td></tr>
+  </table>
+  <div class="two" style="margin-top:24px">
+    <div><h3>Honest limits</h3><ul><li>Not audited. Test dollars only. Not an insurance product.</li><li>It trusts USGS for the facts and Primus's attestor for the signature.</li><li>Proof requests can fail when the proof service is busy, and need another try.</li></ul></div>
+    <div><h3>What comes next</h3><ul><li>The first claim paid on testnet with a Primus proof</li><li>A surcharge after large earthquakes</li><li>A bot that files claims for holders</li><li>The same idea for other public counts, such as storms or floods</li></ul></div>
+  </div>
+  <footer><span>Tremor, Primus Builder submission</span><span>7</span></footer>
+</section>
+</body></html>
